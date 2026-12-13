@@ -26,6 +26,12 @@
 - [ ] **Oracle** — празький офіс, Java / Spring, стажування
 - [ ] **SAP** — празький офіс, Java / Spring, студентські програми
   - ❌ **Блокується (HTTP 403)**: `https://jobs.sap.com/search/?locationsearch=Prague` повертає 403
+- [x] **Škoda Auto** — Škoda X / Digital, Java / Spring Boot, *Stáže pro studenty*
+  - ✅ **Додано в `config/sites.yaml` (`generic_html`, `id: skoda`)**: `https://www.skoda-kariera.cz/`
+- [ ] **Red Hat** — Java / OpenJDK / Quarkus, студентські стажування
+  - ❌ **Блокується (HTTP 429)**: `https://redhat.wd5.myworkdayjobs.com/Jobs` повертає 429 Too Many Requests
+- [ ] **Gen (Avast)** — празька штаб-квартира, студентські/junior бекенд ролі
+  - ❌ **Блокується (HTTP 429)**: `https://gen.wd1.myworkdayjobs.com/careers` повертає 429 Too Many Requests
 
 ## 3. Консалтинг, аутсорсинг та Junior / Part-time дружні компанії
 - [ ] **Profinit** — сильний Java-напрямок, беруть студентів і джунів

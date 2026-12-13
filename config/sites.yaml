@@ -162,3 +162,12 @@ sites:
     params:
       item_selector: "div.jobs-body"
       title_selector: "h3.jobs-title"
+
+  - id: skoda
+    company: Škoda Auto
+    scraper: generic_html
+    url: https://www.skoda-kariera.cz/
+    params:
+      item_selector: "a.jobs-list__position"
+      title_selector: ".jobs-list__name"
+      location_selector: ".jobs-list__location"

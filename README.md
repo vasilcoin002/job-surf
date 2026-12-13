@@ -83,7 +83,7 @@ Supported `scraper` types:
 | `greenhouse` | Greenhouse Job Board JSON API | Pure Storage |
 | `smartrecruiters` | SmartRecruiters JSON API | 2N |
 | `zasilkovna` | Nuxt 3 + Recruitis (`__NUXT_DATA__`) | Zásilkovna |
-| `generic_html` | Static HTML (CSS selectors) | Quanti, Ataccama, Rohlik Group, EY, SEFIRA, Junior.guru |
+| `generic_html` | Static HTML (CSS selectors) | Quanti, Ataccama, Rohlik Group, EY, SEFIRA, Junior.guru, Škoda Auto |
 
 > `jetbrains_internship` (`internship.jetbrains.com/admissions`) is currently disabled (`enabled: false`) because project listings require signing in with a JetBrains Hub account.
 
