@@ -1,6 +1,6 @@
 """Generic CSS-selector HTML scraper (e.g. Quanti Webflow CMS)."""
 
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 import httpx
@@ -20,6 +20,11 @@ class GenericHtmlScraper(BaseScraper):
 
         title_selector = str(site.params.get("title_selector") or "").strip()
         location_selector = str(site.params.get("location_selector") or "").strip()
+        allowed_locations = [
+            str(loc).strip().lower()
+            for loc in (site.params.get("locations") or [])
+            if str(loc).strip()
+        ]
 
         resp = request_with_retry(client, "GET", site.url)
         soup = BeautifulSoup(resp.text, "html.parser")
@@ -46,7 +51,10 @@ class GenericHtmlScraper(BaseScraper):
                 if loc_elem:
                     location = loc_elem.get_text(" ", strip=True)
 
-            job_id = url.rstrip("/").split("/")[-1] or title
+            if allowed_locations and not any(loc in location.lower() for loc in allowed_locations):
+                continue
+
+            job_id = urlparse(url).path.rstrip("/").split("/")[-1] or title
             uid = f"{site.id}:{job_id}"
             if uid in seen_uids:
                 continue

@@ -3,6 +3,7 @@
 from jobsurf.scrapers.almacareer import AlmaCareerScraper
 from jobsurf.scrapers.base import BaseScraper
 from jobsurf.scrapers.generic_html import GenericHtmlScraper
+from jobsurf.scrapers.greenhouse import GreenhouseScraper
 from jobsurf.scrapers.jetbrains import JetBrainsScraper
 from jobsurf.scrapers.phenom import PhenomScraper
 from jobsurf.scrapers.smartrecruiters import SmartRecruitersScraper
@@ -16,6 +17,7 @@ SCRAPERS: dict[str, BaseScraper] = {
     "almacareer": AlmaCareerScraper(),
     "typesense_jobshop": TypesenseJobShopScraper(),
     "jetbrains": JetBrainsScraper(),
+    "greenhouse": GreenhouseScraper(),
     "smartrecruiters": SmartRecruitersScraper(),
     "zasilkovna": ZasilkovnaScraper(),
     "generic_html": GenericHtmlScraper(),

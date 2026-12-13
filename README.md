@@ -76,13 +76,14 @@ Supported `scraper` types:
 | `scraper` | Platform / Technology | Configured Companies |
 |---|---|---|
 | `phenom` | Phenom People (`phApp.ddo`) | PwC, MSD |
-| `workday` | Workday JSON API | Valeo |
-| `almacareer` | Alma Career / `*.jobs.cz` (GraphQL) | Česká pošta, Komerční banka, NAKIT |
+| `workday` | Workday JSON API | Valeo, Barclays |
+| `almacareer` | Alma Career / `*.jobs.cz` (GraphQL) | Česká pošta, Komerční banka, NAKIT, ČSOB, Česká spořitelna, MONETA Money Bank, Raiffeisenbank, DHL IT Services |
 | `typesense_jobshop` | Nuxt + Typesense | Deutsche Börse |
 | `jetbrains` | JetBrains Greenhouse JSON | JetBrains |
+| `greenhouse` | Greenhouse Job Board JSON API | Pure Storage |
 | `smartrecruiters` | SmartRecruiters JSON API | 2N |
 | `zasilkovna` | Nuxt 3 + Recruitis (`__NUXT_DATA__`) | Zásilkovna |
-| `generic_html` | Static HTML (CSS selectors) | Quanti |
+| `generic_html` | Static HTML (CSS selectors) | Quanti, Ataccama, Rohlik Group, EY, SEFIRA, Junior.guru |
 
 > `jetbrains_internship` (`internship.jetbrains.com/admissions`) is currently disabled (`enabled: false`) because project listings require signing in with a JetBrains Hub account.
 

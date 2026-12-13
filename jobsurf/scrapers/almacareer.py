@@ -12,9 +12,14 @@ from jobsurf.scrapers.base import BaseScraper
 
 _GRAPHQL_ENDPOINT = "https://api.capybara.lmc.cz/api/graphql/widget"
 _SCRIPT_SRC_RE = re.compile(r'<script[^>]+src=["\']([^"\']*script\.min\.js[^"\']*)["\']', re.IGNORECASE)
-_WIDGET_CONFIG_RE = re.compile(
-    r'"widgets"\s*:\s*\{\s*"main"\s*:\s*\{(?P<body>[^}]+)\}',
-    re.DOTALL,
+_META_REFRESH_RE = re.compile(
+    r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]+content=["\'][^"\']*url=[\'"]?([^\'">\s]+)',
+    re.IGNORECASE,
+)
+_WIDGET_CONFIG_PATTERNS = (
+    re.compile(r'"widgets"\s*:\s*\{\s*"main"\s*:\s*\{(?P<body>[^}]+)\}', re.DOTALL),
+    re.compile(r'"widgets"\s*:\s*\{\s*"main-cs"\s*:\s*\{(?P<body>[^}]+)\}', re.DOTALL),
+    re.compile(r'"widgets"\s*:\s*\{\s*"main-[a-z]{2}"\s*:\s*\{(?P<body>[^}]+)\}', re.DOTALL),
 )
 _FIELD_RE = {
     "id": re.compile(r'"id"\s*:\s*"([^"]+)"'),
@@ -56,7 +61,11 @@ fragment jobAdFields on JobAdGroup {
 
 
 def _extract_widget_meta(script_text: str) -> tuple[str, str, str]:
-    match = _WIDGET_CONFIG_RE.search(script_text)
+    match = None
+    for pattern in _WIDGET_CONFIG_PATTERNS:
+        match = pattern.search(script_text)
+        if match:
+            break
     if not match:
         raise ValueError("Could not locate main widget config in Alma Career script.min.js")
     body = match.group("body")
@@ -69,6 +78,33 @@ def _extract_widget_meta(script_text: str) -> tuple[str, str, str]:
     detail_match = _FIELD_RE["detailPath"].search(body)
     detail_path = detail_match.group(1) if detail_match else "detail-pozice"
     return id_match.group(1), key_match.group(1), detail_path.lstrip("/")
+
+
+def _resolve_widget_meta(client: httpx.Client, site_url: str, html: str) -> tuple[str, str, str]:
+    candidates = _SCRIPT_SRC_RE.findall(html)
+    if not candidates:
+        raise ValueError(f"Could not find script.min.js in {site_url}")
+
+    # Prefer site-local asset scripts before third-party CDN scripts (e.g. atmoskop-feed).
+    site_host = urlparse(site_url).netloc
+    ordered = sorted(
+        dict.fromkeys(urljoin(site_url, src) for src in candidates),
+        key=lambda u: 0 if urlparse(u).netloc == site_host else 1,
+    )
+
+    last_error: Exception | None = None
+    for script_url in ordered:
+        script_resp = request_with_retry(client, "GET", script_url)
+        meta_match = _META_REFRESH_RE.search(script_resp.text)
+        if meta_match:
+            redirect_url = urljoin(script_url, meta_match.group(1))
+            script_resp = request_with_retry(client, "GET", redirect_url)
+        try:
+            return _extract_widget_meta(script_resp.text)
+        except ValueError as exc:
+            last_error = exc
+
+    raise last_error or ValueError(f"Could not locate main widget config in {site_url}")
 
 
 def _collect_job_ads(node: Any) -> list[dict[str, Any]]:
@@ -93,13 +129,7 @@ class AlmaCareerScraper(BaseScraper):
 
     def fetch(self, client: httpx.Client, site: SiteConfig) -> list[Job]:
         html_resp = request_with_retry(client, "GET", site.url)
-        script_match = _SCRIPT_SRC_RE.search(html_resp.text)
-        if not script_match:
-            raise ValueError(f"Could not find script.min.js in {site.url}")
-
-        script_url = urljoin(site.url, script_match.group(1))
-        script_resp = request_with_retry(client, "GET", script_url)
-        widget_id, api_key, detail_path = _extract_widget_meta(script_resp.text)
+        widget_id, api_key, detail_path = _resolve_widget_meta(client, site.url, html_resp.text)
 
         parsed = urlparse(site.url)
         base_host = f"{parsed.scheme}://{parsed.netloc}"

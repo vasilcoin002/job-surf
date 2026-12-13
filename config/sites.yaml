@@ -95,3 +95,70 @@ sites:
     company: Barclays
     scraper: workday
     url: https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays?locations=1ab48a98eb7c100163431b19e4110000&locations=112c054282011001637b42605aba0000
+
+  - id: rb
+    company: Raiffeisenbank
+    scraper: almacareer
+    url: https://rb.jobs.cz/?location=R200000
+
+  - id: dhl
+    company: DHL IT Services
+    scraper: almacareer
+    url: https://dhl.jobs.cz/?location=R200000
+
+  - id: pure_storage
+    company: Pure Storage
+    scraper: greenhouse
+    url: https://boards.greenhouse.io/purestorage
+    params:
+      board: purestorage
+      locations:
+        - Prague
+
+  - id: ataccama
+    company: Ataccama
+    scraper: generic_html
+    url: https://jobs.ataccama.com/?limit=100
+    params:
+      item_selector: ".Positions-item"
+      title_selector: ".Positions-title"
+      location_selector: ".Positions-location"
+      locations:
+        - Prague
+        - Praha
+
+  - id: rohlik
+    company: Rohlik Group
+    scraper: generic_html
+    url: https://career.rohlik.group/cz/jobs/
+    params:
+      item_selector: "a[href*='/jobs/']:has(h3)"
+      title_selector: "h3"
+      location_selector: "p"
+      locations:
+        - Prague
+        - Praha
+
+  - id: ey
+    company: EY
+    scraper: generic_html
+    url: https://careers.ey.com/ey/search/?locationsearch=Prague
+    params:
+      item_selector: "tr.data-row"
+      title_selector: "a.jobTitle-link"
+      location_selector: ".jobLocation"
+
+  - id: sefira
+    company: SEFIRA
+    scraper: generic_html
+    url: https://www.sefira.com/kariera-prehled-volnych-pozic/
+    params:
+      item_selector: "a[href*='/kariera/']"
+
+  - id: junior_guru
+    company: Junior.guru
+    scraper: generic_html
+    url: https://junior.guru/jobs/
+    params:
+      item_selector: "div.jobs-body"
+      title_selector: "h3.jobs-title"

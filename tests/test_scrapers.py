@@ -7,6 +7,7 @@ import httpx
 from jobsurf.models import SiteConfig
 from jobsurf.scrapers.almacareer import AlmaCareerScraper
 from jobsurf.scrapers.generic_html import GenericHtmlScraper
+from jobsurf.scrapers.greenhouse import GreenhouseScraper
 from jobsurf.scrapers.jetbrains import JetBrainsScraper
 from jobsurf.scrapers.phenom import PhenomScraper
 from jobsurf.scrapers.smartrecruiters import SmartRecruitersScraper
@@ -130,6 +131,61 @@ def test_almacareer_scraper() -> None:
     assert len(jobs) == 1
     assert jobs[0].uid == "kb:123"
     assert jobs[0].url == "https://kb.jobs.cz/detail-pozice?id=123"
+
+
+def test_almacareer_scraper_meta_refresh_and_localized_widget() -> None:
+    html = (
+        '<html>'
+        '<script src="https://cdn.example.com/atmoskop/script.min.js"></script>'
+        '<script src="/assets/js/script.min.js?av=1"></script>'
+        '</html>'
+    )
+    meta_refresh = (
+        '<html><head><meta http-equiv="refresh" '
+        'content="0;url=\'https://site-assets.jobs.cz/assets/rb/script.min.js\'" /></head></html>'
+    )
+    js = 'var cfg={"widgets":{"main-cs":{"id":"wid-cs","apiKey":"key-cs","detailPath":"detail-pozice"}}};'
+    gql_resp = {
+        "data": {
+            "widget": {
+                "jobAdList": {
+                    "paginator": {"currentPage": 1, "lastPage": 1},
+                    "groupedJobAds": {
+                        "jobAds": [
+                            {"id": "456", "title": "Java Intern", "locations": [{"city": "Praha"}]}
+                        ],
+                        "groups": [],
+                    },
+                }
+            }
+        }
+    }
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        url = str(req.url)
+        if "atmoskop" in url:
+            return httpx.Response(200, text="console.log('unrelated');")
+        if url.startswith("https://rb.jobs.cz/assets/js/script.min.js"):
+            return httpx.Response(200, text=meta_refresh)
+        if url == "https://site-assets.jobs.cz/assets/rb/script.min.js":
+            return httpx.Response(200, text=js)
+        if "graphql/widget" in url:
+            assert req.headers["x-api-key"] == "key-cs"
+            return httpx.Response(200, json=gql_resp)
+        return httpx.Response(200, text=html)
+
+    site = SiteConfig(
+        id="rb",
+        company="Raiffeisenbank",
+        scraper="almacareer",
+        url="https://rb.jobs.cz/?location=R200000",
+    )
+    with _mock_client(handler) as client:
+        jobs = AlmaCareerScraper().fetch(client, site)
+
+    assert len(jobs) == 1
+    assert jobs[0].uid == "rb:456"
+    assert jobs[0].url == "https://rb.jobs.cz/detail-pozice?id=456"
 
 
 def test_typesense_jobshop_scraper() -> None:
@@ -317,3 +373,66 @@ def test_generic_html_scraper() -> None:
     assert len(jobs) == 1
     assert jobs[0].uid == "quanti:android-developer"
     assert jobs[0].location == "Centrála Praha"
+
+
+def test_generic_html_scraper_location_filter() -> None:
+    html = """
+    <div class="Positions-item">
+      <a href="https://jobs.ataccama.com/id1/london/sales/"><h3 class="Positions-title">Sales</h3></a>
+      <h4 class="Positions-location">London</h4>
+    </div>
+    <div class="Positions-item">
+      <a href="https://jobs.ataccama.com/id2/prague/java-dev/"><h3 class="Positions-title">Java Dev</h3></a>
+      <h4 class="Positions-location">Prague</h4>
+    </div>
+    """
+    site = SiteConfig(
+        id="ataccama",
+        company="Ataccama",
+        scraper="generic_html",
+        url="https://jobs.ataccama.com/?limit=100",
+        params={
+            "item_selector": ".Positions-item",
+            "title_selector": ".Positions-title",
+            "location_selector": ".Positions-location",
+            "locations": ["Prague", "Praha"],
+        },
+    )
+    with _mock_client(lambda req: httpx.Response(200, text=html)) as client:
+        jobs = GenericHtmlScraper().fetch(client, site)
+
+    assert len(jobs) == 1
+    assert jobs[0].title == "Java Dev"
+    assert jobs[0].location == "Prague"
+
+
+def test_greenhouse_scraper() -> None:
+    payload = {
+        "jobs": [
+            {
+                "id": 101,
+                "title": "Backend Engineer (Java)",
+                "location": {"name": "Prague, Czech Republic"},
+                "absolute_url": "https://boards.greenhouse.io/purestorage/jobs/101",
+            },
+            {
+                "id": 102,
+                "title": "Sales Rep",
+                "location": {"name": "Austin, TX"},
+                "absolute_url": "https://boards.greenhouse.io/purestorage/jobs/102",
+            },
+        ]
+    }
+    site = SiteConfig(
+        id="pure_storage",
+        company="Pure Storage",
+        scraper="greenhouse",
+        url="https://boards.greenhouse.io/purestorage",
+        params={"board": "purestorage", "locations": ["Prague"]},
+    )
+    with _mock_client(lambda req: httpx.Response(200, json=payload)) as client:
+        jobs = GreenhouseScraper().fetch(client, site)
+
+    assert len(jobs) == 1
+    assert jobs[0].uid == "pure_storage:101"
+    assert jobs[0].location == "Prague, Czech Republic"
