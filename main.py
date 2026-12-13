@@ -1,6 +1,6 @@
-def print_hi(name):
-    print(f'Hi, {name}')  # Press ⌘F8 to toggle the breakpoint.
+"""Convenience entrypoint for JobSurf."""
 
+from jobsurf.cli import main
 
-if __name__ == '__main__':
-    print_hi('PyCharm')
+if __name__ == "__main__":
+    raise SystemExit(main())

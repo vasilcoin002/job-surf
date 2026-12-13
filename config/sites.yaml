@@ -1,0 +1,77 @@
+sites:
+  - id: pwc
+    company: PwC
+    scraper: phenom
+    url: https://jobs-cee.pwc.com/cz/cz/czechia-junior?utm_source=cz_pwckariera_cz&utm_medium=homepage&utm_campaign=karierni_stranky
+
+  - id: valeo
+    company: Valeo
+    scraper: workday
+    url: https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs?jobFamilyGroup=1bc7ee912dc9100c70a9412e06960000&locationCountry=fc078443155c4ad294201ecf5a61a499
+
+  - id: msd
+    company: MSD
+    scraper: phenom
+    verify_ssl: false
+    url: https://jobs.msd.com/gb/en/search-results?keywords=Czechia
+    params:
+      countries:
+        - Czechia
+      categories:
+        - IT & Digital Data
+        - Engineering
+
+  - id: ceska_posta
+    company: Česká pošta
+    scraper: almacareer
+    url: https://tvojebudoucnost.jobs.cz/volna-mista?field=200900011&field=200900012&field=200900013&field=200900034&location=R200000&employment_type=201300004&employment_type=201300002
+
+  - id: deutsche_boerse
+    company: Deutsche Börse
+    scraper: typesense_jobshop
+    url: https://careers.deutsche-boerse.com/search?career_level=Students&department=Information%20Technology&department=Business%20Analytics%20%26%20Data&location=Prague
+
+  - id: kb
+    company: Komerční banka
+    scraper: almacareer
+    url: https://kb.jobs.cz/?custom_pobocka=it&location=R200000&employment_type=201300004&employment_type=201300002
+
+  - id: jetbrains
+    company: JetBrains
+    scraper: jetbrains
+    url: https://www.jetbrains.com/careers/jobs/?location=Prague%2C+Czech+Republic&location=Remote%2C+Germany&location=Remote%2C+United+States&jobCategory=Software+Development
+
+  - id: jetbrains_internship
+    company: JetBrains Internship
+    scraper: generic_html
+    enabled: false
+    url: https://internship.jetbrains.com/admissions
+
+  - id: quanti
+    company: Quanti
+    scraper: generic_html
+    url: https://www.quanti.cz/kariera
+    params:
+      item_selector: ".w-dyn-item a.career-link"
+      title_selector: ".body-big"
+      location_selector: ".body-tiny"
+
+  - id: nakit
+    company: NAKIT
+    scraper: almacareer
+    url: https://nakit.jobs.cz/volna-mista?field=200900013&location=M200002
+
+  - id: 2n
+    company: 2N
+    scraper: smartrecruiters
+    url: https://www.smartrecruiters.com/2NTELEKOMUNIKACEAS
+    params:
+      company_slug: 2NTELEKOMUNIKACEAS
+      cities:
+        - Prague
+        - Praha
+
+  - id: zasilkovna
+    company: Zásilkovna
+    scraper: zasilkovna
+    url: https://www.zasilkovna.cz/volne-pozice?category=it&region=praha
