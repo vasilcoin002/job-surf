@@ -64,7 +64,7 @@ rm -f data/jobs.db
 
 ## Console Output
 
-- **`★`** — visual highlight for roles whose title matches key search terms: `java`, `kotlin`, `jvm`, `spring`, `intern`, `internship`, `junior`, `trainee`, `part-time`, `praktikum`, `werkstudent`. Other jobs are still shown without filtering.
+- **`★`** — visual highlight for roles whose title matches key search terms in English or Czech: `java`, `kotlin`, `jvm`, `spring`, `intern`, `internship`, `junior`, `trainee`, `part-time`, `praktikum`, `werkstudent`, `stáž`, `brigáda`, `zkrácený`, `částečný`, `vývojář`, `programátor`, `absolvent`. Other jobs are still shown without filtering.
 - **`Links:`** — URLs are printed as clean, unwrapped lines below the table so they can be easily copied or opened in the terminal (`Cmd + click` on macOS).
 
 ## Configuring Sites
