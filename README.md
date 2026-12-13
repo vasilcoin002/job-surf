@@ -1,6 +1,6 @@
 # JobSurf
 
-A CLI tool for tracking **new** IT job postings across company career sites. It stores discovered postings in a local SQLite database (`data/jobs.db`) and shows only newly appeared positions on each subsequent run.
+A CLI tool for tracking **new** IT job postings across company career sites. It fetches configured sites in parallel (up to 8 concurrent workers), stores discovered postings in a local SQLite database (`data/jobs.db`), and shows only newly appeared positions on each subsequent run.
 
 ## Installation
 

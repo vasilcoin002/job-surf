@@ -49,7 +49,8 @@ def _build_parser() -> argparse.ArgumentParser:
 def _cmd_run(args: argparse.Namespace, console: Console) -> int:
     sites = load_sites_config(args.config)
     with JobStorage(args.db) as storage:
-        results = run_sites(sites, storage, site_id=args.site)
+        with console.status("Fetching career sites..."):
+            results = run_sites(sites, storage, site_id=args.site)
         render_summary(results, console)
 
         unseen = storage.get_unseen_jobs(site_id=args.site)
