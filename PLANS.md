@@ -3,18 +3,18 @@
 Список компаній-кандидатів для додавання до [config/sites.yaml](config/sites.yaml).
 
 ## 1. Банки та фінтех у Празі
-- [ ] **Barclays** (Prague Technology Centre) — Technology Developer Graduate Programme, Java / мікросервіси
-  - ✅ **Готово до додавання (`workday`)**: `https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays` (API відповідає, знайдено 16 вакансій у Празі; потрібно лише додати query-фільтр локації, як у Valeo)
-- [ ] **Česká spořitelna / Erste Digital** — платформа George, Java / Spring Boot / Kotlin / Kafka
-  - ✅ **Готово до додавання (`almacareer`)**: `https://csas.jobs.cz` (працює з поточним скрапером — 89 вакансій без фільтрів)
-- [ ] **ČSOB** — IT-відділ у Празі (Radlice), Java / Kotlin / Spring Boot
-  - ✅ **Готово до додавання (`almacareer`)**: `https://csob.jobs.cz` (працює з поточним скрапером — 93 вакансії без фільтрів)
+- [x] **Barclays** (Prague Technology Centre) — Technology Developer Graduate Programme, Java / мікросервіси
+  - ✅ **Додано в `config/sites.yaml` (`workday`, `id: barclays`)**: фільтр по локаціях у Празі (`Gemini Building A/B, Prague`)
+- [x] **Česká spořitelna / Erste Digital** — платформа George, Java / Spring Boot / Kotlin / Kafka
+  - ✅ **Додано в `config/sites.yaml` (`almacareer`, `id: csas`)**: `https://csas.jobs.cz/?location=R200000`
+- [x] **ČSOB** — IT-відділ у Празі (Radlice), Java / Kotlin / Spring Boot
+  - ✅ **Додано в `config/sites.yaml` (`almacareer`, `id: csob`)**: `https://csob.jobs.cz/?location=R200000`
 - [ ] **Raiffeisenbank / Raiffeisen Tech** — Java / Spring Boot / Kotlin
   - ⚠️ **Потребує доопрацювання (`almacareer`)**: `https://rb.jobs.cz` використовує Alma Career (`script.min.js`), але скрапер падає з `Could not locate main widget config in Alma Career script.min.js`
 - [ ] **Air Bank** — Java / Spring Boot
   - ❌ **Інша платформа**: `https://airbank.jobs.cz` повертає 404, а `https://kariera.airbank.cz` не використовує `almacareer` (`script.min.js` не знайдено)
-- [ ] **MONETA Money Bank** — Java / Spring Boot
-  - ✅ **Готово до додавання (`almacareer`)**: `https://moneta.jobs.cz` (працює з поточним скрапером — 49 вакансій без фільтрів)
+- [x] **MONETA Money Bank** — Java / Spring Boot
+  - ✅ **Додано в `config/sites.yaml` (`almacareer`, `id: moneta`)**: `https://moneta.jobs.cz/?location=R200000`
 
 ## 2. Продуктові IT-компанії та R&D-хаби
 - [ ] **Ataccama** — Data Management / AI, Java / Spring Boot

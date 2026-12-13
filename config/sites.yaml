@@ -75,3 +75,23 @@ sites:
     company: Zásilkovna
     scraper: zasilkovna
     url: https://www.zasilkovna.cz/volne-pozice?category=it&region=praha
+
+  - id: csob
+    company: ČSOB
+    scraper: almacareer
+    url: https://csob.jobs.cz/?location=R200000
+
+  - id: csas
+    company: Česká spořitelna
+    scraper: almacareer
+    url: https://csas.jobs.cz/?location=R200000
+
+  - id: moneta
+    company: MONETA Money Bank
+    scraper: almacareer
+    url: https://moneta.jobs.cz/?location=R200000
+
+  - id: barclays
+    company: Barclays
+    scraper: workday
+    url: https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays?locations=1ab48a98eb7c100163431b19e4110000&locations=112c054282011001637b42605aba0000
