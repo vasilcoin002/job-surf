@@ -10,7 +10,7 @@ from jobsurf.models import Job, ScrapeResult
 
 _HIGHLIGHT_RE = re.compile(
     r"\b(?:java|kotlin|jvm|spring|intern|internship|junior|trainee|developer|programmer|praktikum|werkstudent"
-    r"|st[aá][zž](?:ist[ak])?|brig[aá]d\w*|zkr[aá]cen\w*|[cč][aá]ste[cč]n\w*"
+    r"|softwar\w*|st[aá][zž](?:ist[ak])?|brig[aá]d\w*|zkr[aá]cen\w*|[cč][aá]ste[cč]n\w*"
     r"|v[yý]voj[aá][rř]\w*|program[aá]tor\w*|absolvent\w*)\b"
     r"|part[\s\-]?time",
     re.IGNORECASE,

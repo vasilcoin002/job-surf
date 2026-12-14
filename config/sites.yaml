@@ -6,8 +6,8 @@ sites:
 
   - id: valeo
     company: Valeo
-    scraper: workday
-    url: https://valeo.wd3.myworkdayjobs.com/en-EN/valeo_jobs?jobFamilyGroup=1bc7ee912dc9100c70a9412e06960000&locationCountry=fc078443155c4ad294201ecf5a61a499
+    scraper: almacareer
+    url: https://valeo.jobs.cz/?location=R200000
 
   - id: msd
     company: MSD
@@ -93,8 +93,14 @@ sites:
 
   - id: barclays
     company: Barclays
-    scraper: workday
-    url: https://barclays.wd3.myworkdayjobs.com/External_Career_Site_Barclays?locations=1ab48a98eb7c100163431b19e4110000&locations=112c054282011001637b42605aba0000
+    scraper: generic_html
+    url: https://search.jobs.barclays/search-jobs/Prague/13015/4/3077311-3067696/50x08804/14x42076/50/2
+    params:
+      item_selector: "#search-results-list .list-item--card"
+      title_selector: ".job-title--link"
+      location_selector: ".job-location"
+      locations:
+        - Prague
 
   - id: rb
     company: Raiffeisenbank
